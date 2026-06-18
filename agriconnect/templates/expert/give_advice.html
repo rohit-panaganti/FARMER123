@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Give Advice{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="bi bi-chat-dots"></i> Provide Expert Advice</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Farmer</label>
+                            <select name="farmer_id" class="form-select" required>
+                                <option value="">Select farmer</option>
+                                {% for f in farmers %}
+                                <option value="{{ f.id }}">{{ f.business_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Related Crop (optional)</label>
+                            <select name="crop_id" class="form-select">
+                                <option value="">-- None --</option>
+                                {% for c in crops %}
+                                <option value="{{ c.id }}">{{ c.name }} - {{ c.variety or '' }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Title *</label>
+                        <input type="text" name="title" class="form-control" placeholder="e.g. Irrigation Schedule for Wheat" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Detailed Advice *</label>
+                        <textarea name="advice" class="form-control" rows="6" placeholder="Write your expert recommendation..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100"><i class="bi bi-send"></i> Publish Advice</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

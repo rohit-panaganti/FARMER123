@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}List Crop{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> List a New Crop</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Crop Name *</label>
+                            <input type="text" name="name" class="form-control" placeholder="e.g. Basmati Rice" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Variety</label>
+                            <input type="text" name="variety" class="form-control" placeholder="e.g. Pusa 1121">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Quantity *</label>
+                            <input type="number" step="0.01" name="quantity" class="form-control" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Unit</label>
+                            <select name="unit" class="form-select">
+                                <option value="kg">kg</option>
+                                <option value="ton">ton</option>
+                                <option value="quintal">quintal</option>
+                                <option value="bag">bag</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Price per Unit (₹) *</label>
+                            <input type="number" step="0.01" name="price_per_unit" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" class="form-control" rows="3" placeholder="Describe quality, harvest date, growing practices..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Certification</label>
+                        <input type="text" name="certification" class="form-control" placeholder="e.g. Organic India, FSSAI, GI Tagged">
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-check-circle"></i> List Crop
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

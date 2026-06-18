@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Farmer Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3><i class="bi bi-person-walking text-success"></i> Farmer Dashboard</h3>
+    <div>
+        <span class="badge bg-success fs-6">Total Earnings: ₹{{ "%.2f"|format(total_earnings) }}</span>
+        <a href="{{ url_for('add_crop') }}" class="btn btn-success ms-2"><i class="bi bi-plus-circle"></i> List New Crop</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-success text-white"><i class="bi bi-basket"></i> My Crops</div>
+            <div class="card-body p-0">
+                {% if crops %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Crop</th>
+                                <th>Variety</th>
+                                <th>Qty (kg)</th>
+                                <th>Price/kg</th>
+                                <th>Status</th>
+                                <th>Certification</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for crop in crops %}
+                            <tr>
+                                <td>{{ crop.name }}</td>
+                                <td>{{ crop.variety or '-' }}</td>
+                                <td>{{ "%.0f"|format(crop.quantity) }}</td>
+                                <td>₹{{ "%.2f"|format(crop.price_per_unit) }}</td>
+                                <td>
+                                    <span class="badge {% if crop.status == 'available' %}bg-success{% elif crop.status == 'sold' %}bg-secondary{% else %}bg-warning{% endif %}">
+                                        {{ crop.status }}
+                                    </span>
+                                </td>
+                                <td><small>{{ crop.certification or 'None' }}</small></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">No crops listed yet. <a href="{{ url_for('add_crop') }}">Add your first crop</a></div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-primary text-white"><i class="bi bi-cart-check"></i> Orders Received</div>
+            <div class="card-body p-0">
+                {% if orders %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Crop</th>
+                                <th>Buyer</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Payment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for o in orders %}
+                            <tr>
+                                <td>{{ o.crop_name }}</td>
+                                <td>{{ o.buyer_name }}</td>
+                                <td>{{ "%.0f"|format(o.quantity) }}</td>
+                                <td>₹{{ "%.2f"|format(o.total_price) }}</td>
+                                <td><span class="badge bg-info">{{ o.status }}</span></td>
+                                <td>
+                                    <span class="badge {% if o.payment_status == 'paid' %}bg-success{% else %}bg-warning{% endif %}">
+                                        {{ o.payment_status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">No orders yet.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-info text-white"><i class="bi bi-chat-dots"></i> Expert Advice Received</div>
+    <div class="card-body">
+        {% if advices %}
+        <div class="row g-3">
+            {% for a in advices %}
+            <div class="col-md-6">
+                <div class="card border-info h-100">
+                    <div class="card-header bg-info bg-opacity-10">
+                        <strong>{{ a.title }}</strong>
+                        <small class="text-muted float-end">by {{ a.expert_name }}</small>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text small">{{ a.advice }}</p>
+                        <small class="text-muted">{{ a.created_at }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">No advice received yet. Experts will guide you on crop management.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

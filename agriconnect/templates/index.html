@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="hero-section text-center py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="display-4 fw-bold text-success mb-3">
+                <i class="bi bi-tree-fill"></i> AgriConnect
+            </h1>
+            <p class="lead mb-4">End-to-End Agriculture Ecosystem — Grow, Store, Sell, Export</p>
+            <p class="text-muted mb-4">Connecting farmers directly to buyers, with expert guidance, cold storage, logistics, and financial support throughout the crop lifecycle.</p>
+            {% if not session.user_id %}
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{{ url_for('login') }}" class="btn btn-success btn-lg px-4">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+                <a href="{{ url_for('register') }}" class="btn btn-outline-success btn-lg px-4">
+                    <i class="bi bi-person-plus"></i> Get Started
+                </a>
+            </div>
+            {% else %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-success btn-lg px-4">
+                <i class="bi bi-speedometer2"></i> Go to Dashboard
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card border-success h-100 text-center">
+            <div class="card-body">
+                <div class="display-6 text-success mb-2"><i class="bi bi-basket"></i></div>
+                <h2 class="card-title h5">{{ crop_count }}</h2>
+                <p class="card-text text-muted">Crops Available</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-success h-100 text-center">
+            <div class="card-body">
+                <div class="display-6 text-success mb-2"><i class="bi bi-people"></i></div>
+                <h2 class="card-title h5">{{ user_count }}</h2>
+                <p class="card-text text-muted">Registered Members</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-success h-100 text-center">
+            <div class="card-body">
+                <div class="display-6 text-success mb-2"><i class="bi bi-cart-check"></i></div>
+                <h2 class="card-title h5">{{ order_count }}</h2>
+                <p class="card-text text-muted">Orders Processed</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <h3 class="text-center mb-4">Our Ecosystem</h3>
+    {% for key, name in roles.items() %}
+    <div class="col-md-3 col-6">
+        <div class="card h-100 border-0 shadow-sm text-center">
+            <div class="card-body">
+                {% set icons = {'farmer': 'bi-person-walking', 'buyer_domestic': 'bi-cart', 'buyer_international': 'bi-globe', 'storage': 'bi-snow', 'expert': 'bi-book', 'logistics': 'bi-truck', 'financial': 'bi-bank', 'gov': 'bi-shield-check'} %}
+                <div class="display-6 text-success mb-2"><i class="bi {{ icons.get(key, 'bi-person') }}"></i></div>
+                <h5 class="card-title">{{ name }}</h5>
+                <p class="card-text small text-muted">{{ role_desc.get(key, '') }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

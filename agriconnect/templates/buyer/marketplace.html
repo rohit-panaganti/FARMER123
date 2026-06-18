@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Marketplace{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-shop text-success"></i> Crop Marketplace</h3>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="GET" class="row g-2">
+            <div class="col-md-5">
+                <input type="text" name="q" class="form-control" placeholder="Search crops..." value="{{ request.args.get('q', '') }}">
+            </div>
+            <div class="col-md-2">
+                <input type="number" step="0.01" name="min_price" class="form-control" placeholder="Min ₹" value="{{ request.args.get('min_price', '') }}">
+            </div>
+            <div class="col-md-2">
+                <input type="number" step="0.01" name="max_price" class="form-control" placeholder="Max ₹" value="{{ request.args.get('max_price', '') }}">
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-success w-100"><i class="bi bi-search"></i> Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for crop in crops %}
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h5 class="card-title mb-1">{{ crop.name }}</h5>
+                    <span class="badge bg-success">Available</span>
+                </div>
+                {% if crop.variety %}<p class="text-muted small mb-1">{{ crop.variety }}</p>{% endif %}
+                <p class="small mb-2">{{ crop.description or '' }}</p>
+                <div class="mb-2">
+                    <span class="badge bg-light text-dark me-1"><i class="bi bi-person"></i> {{ crop.farmer_name }}</span>
+                    {% if crop.certification %}
+                    <span class="badge bg-info"><i class="bi bi-patch-check"></i> {{ crop.certification }}</span>
+                    {% endif %}
+                </div>
+                <hr class="my-2">
+                <div class="row text-center mb-2">
+                    <div class="col-6">
+                        <small class="text-muted">Quantity</small><br>
+                        <strong>{{ "%.0f"|format(crop.quantity) }} {{ crop.unit }}</strong>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted">Price</small><br>
+                        <strong class="text-success">₹{{ "%.2f"|format(crop.price_per_unit) }}/{{ crop.unit }}</strong>
+                    </div>
+                </div>
+                <form method="POST" action="{{ url_for('create_order', crop_id=crop.id) }}">
+                    <div class="input-group input-group-sm mb-2">
+                        <input type="number" step="0.01" name="quantity" class="form-control" placeholder="Qty in {{ crop.unit }}" min="0.01" max="{{ crop.quantity }}" required>
+                        <button class="btn btn-success" type="submit"><i class="bi bi-cart-plus"></i> Buy</button>
+                    </div>
+                    <input type="hidden" name="delivery_address" value="">
+                </form>
+                <small class="text-muted">Farmer: {{ crop.farmer_phone }} | {{ crop.farmer_address }}</small>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-basket display-4"></i>
+            <p class="mt-2">No crops available right now.</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

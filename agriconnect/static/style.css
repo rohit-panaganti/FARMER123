@@ -1,0 +1,70 @@
+body {
+    background: #f8faf9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-radius: 16px;
+    margin-bottom: 2rem;
+}
+
+.navbar {
+    padding: 0.75rem 0;
+}
+
+.card {
+    border-radius: 12px;
+    transition: transform 0.15s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card .card-header {
+    border-radius: 12px 12px 0 0 !important;
+    font-weight: 600;
+}
+
+.table th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.badge {
+    font-weight: 500;
+}
+
+.progress {
+    border-radius: 10px;
+}
+
+.btn-success {
+    background-color: #2e7d32;
+    border-color: #2e7d32;
+}
+
+.btn-success:hover {
+    background-color: #1b5e20;
+    border-color: #1b5e20;
+}
+
+.text-success {
+    color: #2e7d32 !important;
+}
+
+.footer {
+    font-size: 0.85rem;
+}

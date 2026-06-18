@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white text-center">
+                <h4 class="mb-0"><i class="bi bi-box-arrow-in-right"></i> Login</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" name="username" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Login</button>
+                </form>
+                <div class="mt-3 text-center small">
+                    <span class="text-muted">Demo credentials:</span><br>
+                    <span class="badge bg-light text-dark">farmer1 / pass123</span>
+                    <span class="badge bg-light text-dark">buyer1 / pass123</span>
+                    <span class="badge bg-light text-dark">coldstore1 / pass123</span><br>
+                    <span class="badge bg-light text-dark">expert1 / pass123</span>
+                    <span class="badge bg-light text-dark">logistics1 / pass123</span>
+                    <span class="badge bg-light text-dark">fin1 / pass123</span>
+                    <span class="badge bg-light text-dark">gov1 / pass123</span>
+                </div>
+                <p class="mt-3 text-center mb-0">
+                    New here? <a href="{{ url_for('register') }}">Register</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

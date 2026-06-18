@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Expert Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3><i class="bi bi-book text-success"></i> Agriculture Expert Dashboard</h3>
+    <a href="{{ url_for('give_advice') }}" class="btn btn-success"><i class="bi bi-chat-dots"></i> Give New Advice</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-info text-white"><i class="bi bi-journal-text"></i> Advice Given</div>
+    <div class="card-body">
+        {% if advices %}
+        <div class="row g-3">
+            {% for a in advices %}
+            <div class="col-md-6">
+                <div class="card border-info h-100">
+                    <div class="card-header bg-info bg-opacity-10">
+                        <strong>{{ a.title }}</strong>
+                        <small class="text-muted float-end">{{ a.created_at[:10] }}</small>
+                    </div>
+                    <div class="card-body">
+                        <p class="small mb-1"><strong>Farmer:</strong> {{ a.farmer_name }}</p>
+                        {% if a.crop_name %}<p class="small mb-1"><strong>Crop:</strong> {{ a.crop_name }}</p>{% endif %}
+                        <p class="card-text small">{{ a.advice[:200] }}{% if a.advice|length > 200 %}...{% endif %}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">No advice given yet. Farmers are waiting for your expertise!</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
